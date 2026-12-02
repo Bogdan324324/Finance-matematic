@@ -18,77 +18,8 @@
     <!-- Локальный marked -->
     <script src="./plugin/marked/marked.min.js"></script>
     
-    <!-- Бандл слайдов -->
+    <!-- Бандл слайдов (загружается сразу) -->
     <script src="./slides-bundle.js"></script>
-
-    <!-- Безопасный перехватчик для file:// -->
-    <script>
-    (function () {
-        // Если открыто через http:// (Live Server) - ничего не перехватываем, работает нативно
-        if (window.location.protocol !== 'file:') {
-            console.log("Запущено через сервер, перехватчик не нужен.");
-            return;
-        }
-
-        console.log("Запущено через file://, включаем перехватчик Markdown.");
-
-        function getMdKey(url) {
-            var match = url.match(/slides[\/\\]([^\/\\?#]+\.md)(?:[?#]|$)/);
-            return match && match[1];
-        }
-
-        // 1. Перехват Fetch
-        var originalFetch = window.fetch;
-        window.fetch = function (input, init) {
-            var url = typeof input === 'string' ? input : (input && input.url) || '';
-            var key = getMdKey(url);
-            
-            if (key && window.SLIDES_BUNDLE && window.SLIDES_BUNDLE[key]) {
-                return Promise.resolve(new Response(window.SLIDES_BUNDLE[key], {
-                    status: 200,
-                    headers: { 'Content-Type': 'text/markdown; charset=utf-8' }
-                }));
-            }
-            
-            if (!originalFetch) return Promise.reject('No fetch');
-            return originalFetch.apply(this, arguments).catch(function(err) {
-                if (key && window.SLIDES_BUNDLE && window.SLIDES_BUNDLE[key]) {
-                    return new Response(window.SLIDES_BUNDLE[key], {
-                        status: 200,
-                        headers: { 'Content-Type': 'text/markdown; charset=utf-8' }
-                    });
-                }
-                throw err;
-            });
-        };
-
-        // 2. Перехват XMLHttpRequest (безопасное изменение прототипа)
-        var originalOpen = XMLHttpRequest.prototype.open;
-        var originalSend = XMLHttpRequest.prototype.send;
-
-        XMLHttpRequest.prototype.open = function (method, url, async, user, password) {
-            this._url = url;
-            this._key = getMdKey(url);
-            return originalOpen.apply(this, arguments);
-        };
-
-        XMLHttpRequest.prototype.send = function (body) {
-            if (this._key && window.SLIDES_BUNDLE && window.SLIDES_BUNDLE[this._key]) {
-                var self = this;
-                setTimeout(function() {
-                    self.readyState = 4;
-                    self.status = 200;
-                    self.responseText = window.SLIDES_BUNDLE[self._key];
-                    
-                    if (self.onreadystatechange) self.onreadystatechange();
-                    if (self.onload) self.onload();
-                }, 0);
-                return;
-            }
-            return originalSend.apply(this, arguments);
-        };
-    })();
-    </script>
 </head>
 <body>
     <canvas id="matrix-canvas"></canvas>
@@ -378,6 +309,30 @@
     <script defer src="./plugin/katex/contrib/auto-render.min.js"></script>
 
     <script>
+        /* ========== ВСТРАИВАНИЕ MARKDOWN ИЗ БАНДЛА ========== */
+        function inlineMarkdownSlides() {
+            if (!window.SLIDES_BUNDLE) {
+                console.warn('slides-bundle.js не загружен!');
+                return;
+            }
+            document.querySelectorAll('section[data-markdown]').forEach(section => {
+                const url = section.getAttribute('data-markdown');
+                const match = url.match(/slides[\/\\]([^\/\\?#]+\.md)(?:[?#]|$)/);
+                if (!match) return;
+                const key = match[1];
+                
+                if (window.SLIDES_BUNDLE[key]) {
+                    section.innerHTML = marked.parse(window.SLIDES_BUNDLE[key]);
+                    section.removeAttribute('data-markdown');
+                } else {
+                    console.warn('Нет в бандле:', key);
+                }
+            });
+        }
+        
+        // Вызываем ДО инициализации Reveal!
+        inlineMarkdownSlides();
+
         /* ========== MATRIX RAIN ========== */
         (function initMatrixRain() {
             const canvas = document.getElementById('matrix-canvas');
@@ -415,10 +370,16 @@
             const targets = document.querySelectorAll('[data-example-content]');
             await Promise.all(Array.from(targets).map(async el => {
                 const idx = el.getAttribute('data-example-content');
+                const key = `example${idx}.md`;
                 try {
-                    const res = await fetch(`./slides/example${idx}.md`);
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    el.innerHTML = marked.parse(await res.text());
+                    if (window.SLIDES_BUNDLE && window.SLIDES_BUNDLE[key]) {
+                        el.innerHTML = marked.parse(window.SLIDES_BUNDLE[key]);
+                    } else {
+                        // Fallback для сервера
+                        const res = await fetch(`./slides/${key}`);
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        el.innerHTML = marked.parse(await res.text());
+                    }
                 } catch (err) {
                     el.innerHTML = '<p style="color:#fb4934; font-weight:bold;">Не удалось загрузить пример ' + idx + ' (' + err.message + ')</p>';
                 }
@@ -479,26 +440,33 @@
         let hasStartedInitialAnim = false;
         let animationTimeouts = [];
 
-        fetch('./slides/title.md')
-            .then(r => { if (!r.ok) throw new Error('no title.md'); return r.text(); })
-            .then(md => {
+        function loadTitle() {
+            const key = 'title.md';
+            const content = document.getElementById('title-content');
+            if (!content) return;
+            
+            let md = null;
+            if (window.SLIDES_BUNDLE && window.SLIDES_BUNDLE[key]) {
+                md = window.SLIDES_BUNDLE[key];
+            }
+            
+            if (md) {
                 const html = marked.parse(md);
                 originalTitleHTML = html;
-                const content = document.getElementById('title-content');
                 content.innerHTML = html;
                 splitTextIntoSpans(content);
                 fitTitleText();
                 isTitleReady = true;
                 tryStartInitialAnimation();
-            })
-            .catch(() => {
-                const content = document.getElementById('title-content');
+            } else {
                 if (!content.querySelector('h1')) content.innerHTML = '<h1>Финансовая математика</h1>';
                 splitTextIntoSpans(content);
                 fitTitleText();
                 isTitleReady = true;
                 tryStartInitialAnimation();
-            });
+            }
+        }
+        loadTitle();
 
         /* ========== ИНИЦИАЛИЗАЦИЯ REVEAL ========== */
         preloadExamples().then(() => {
