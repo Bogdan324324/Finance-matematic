@@ -183,12 +183,14 @@
 
             <section data-markdown="./slides/day-table.md" data-menu-title="Таблица дней года" data-transition="slide"></section>
 
-            <!-- Генератор таблицы (Кнопка вместо iframe) -->
-            <section data-menu-title="Генератор таблицы (демо)" style="padding:0; height:100%;" data-transition="fade">
-                <div style="display: flex; justify-content: center; align-items: center; height: 100%; flex-direction: column;">
-                    <h3 style="color: var(--tn-cyan); margin-bottom: 20px;">Генератор таблицы дней года</h3>
-                    <a href="day-table-generator.html" target="_blank" class="back-link" style="position: relative; top: 0; left: 0; padding: 15px 30px; font-size: 1.2em; border-radius: 8px;">Открыть генератор</a>
-                    <p style="margin-top: 15px; color: var(--tn-muted);">(Откроется в новой вкладке)</p>
+            <!-- ============ ВСТРОЕННЫЙ ГЕНЕРАТОР ТАБЛИЦЫ ============ -->
+            <section data-menu-title="Генератор таблицы (демо)" style="padding:0; height:100%; display:flex; flex-direction:column;" data-transition="fade">
+                <h2 style="text-align: center; color: var(--tn-cyan); font-size: 1.2em; margin-top: 10px; margin-bottom: 10px;">📅 ТАБЛИЦА ПОРЯДКОВЫХ НОМЕРОВ ДНЕЙ В ГОДУ</h2>
+                <div style="text-align: center; margin-bottom: 15px;">
+                    <button onclick="generateTableInline()" style="padding: 8px 20px; background: var(--tn-cyan); color: var(--tn-bg); border: none; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer; transition: 0.3s;" onmouseover="this.style.background='var(--tn-pink)'" onmouseout="this.style.background='var(--tn-cyan)'">Сгенерировать таблицу</button>
+                </div>
+                <div id="tableContainerInline" style="flex: 1; overflow: hidden; background: var(--tn-panel); border-radius: 8px; margin: 0 20px 20px 20px; border: 1px solid var(--tn-glass-border);">
+                    <p style="text-align: center; color: #888; padding: 20px; font-size: 0.9em;">Нажмите кнопку для генерации (невисокосный год)</p>
                 </div>
             </section>
 
@@ -332,6 +334,41 @@
         
         // Вызываем ДО инициализации Reveal!
         inlineMarkdownSlides();
+
+        /* ========== ГЕНЕРАТОР ТАБЛИЦЫ (ВСТРОЕННЫЙ) ========== */
+        function generateTableInline() {
+            const monthNames = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
+            const months = [];
+            for (let m = 0; m < 12; m++) {
+                months.push(32 - new Date(2023, m, 32).getDate());
+            }
+            const cumulativeDays = [0];
+            for (let m = 1; m < 12; m++) {
+                cumulativeDays.push(cumulativeDays[m-1] + months[m-1]);
+            }
+            
+            let table = '<table style="width:100%; height:100%; border-collapse: collapse; table-layout: fixed; text-align: center; font-size: clamp(8px, 1.4vh, 14px);">';
+            table += '<thead><tr><th style="padding: 2px; border: 1px solid rgba(125,207,255,0.1); background: rgba(125,207,255,0.1); color: var(--tn-cyan); font-weight: bold;">№</th>';
+            monthNames.forEach(name => {
+                table += '<th style="padding: 2px; border: 1px solid rgba(125,207,255,0.1); background: rgba(125,207,255,0.1); color: var(--tn-cyan); font-weight: bold;">' + name + '</th>';
+            });
+            table += '</tr></thead><tbody>';
+            
+            for (let day = 1; day <= 31; day++) {
+                table += '<tr><td style="padding: 1px; border: 1px solid rgba(125,207,255,0.1); font-weight: bold; color: var(--tn-purple); background: rgba(187,154,247,0.05);">' + day + '</td>';
+                for (let month = 0; month < 12; month++) {
+                    if (day <= months[month]) {
+                        const dayNumber = cumulativeDays[month] + day;
+                        table += '<td style="padding: 1px; border: 1px solid rgba(125,207,255,0.1);">' + dayNumber + '</td>';
+                    } else {
+                        table += '<td style="padding: 1px; border: 1px solid rgba(125,207,255,0.1);">—</td>';
+                    }
+                }
+                table += '</tr>';
+            }
+            table += '</tbody></table>';
+            document.getElementById('tableContainerInline').innerHTML = table;
+        }
 
         /* ========== MATRIX RAIN ========== */
         (function initMatrixRain() {
