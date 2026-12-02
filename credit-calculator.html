@@ -26,18 +26,23 @@
                 </div>
             </div>
 
+            <!-- Заменено поле "Срок" на две даты -->
             <div class="loan-input-group">
-                <label>Срок (дней): от 30 до 3650</label>
-                <input type="number" id="calc-days" value="180" class="loan-big-input" min="30" max="3650" oninput="calculateCredit()">
+                <label>Дата выдачи</label>
+                <input type="date" id="calc-date-start" value="2023-01-01" class="loan-big-input" oninput="calculateCredit()">
+            </div>
+            <div class="loan-input-group">
+                <label>Дата погашения</label>
+                <input type="date" id="calc-date-end" value="2023-07-01" class="loan-big-input" oninput="calculateCredit()">
             </div>
 
             <div class="loan-selects-row">
                 <div class="loan-select-col" style="flex: 1.5;">
                     <label>Практика</label>
                     <select id="calc-practice" class="loan-select" onchange="calculateCredit()">
-                        <option value="german">Германская</option>
-                        <option value="french">Французская</option>
-                        <option value="english">Английская</option>
+                        <option value="german">Германская (360/360)</option>
+                        <option value="french">Французская (360/365)</option>
+                        <option value="english">Английская (365/365)</option>
                     </select>
                 </div>
                 <div class="loan-select-col" style="flex: 1;">
@@ -68,6 +73,15 @@
                     <span>Сумма процентов (I)</span>
                     <strong id="res-i">10 000 ₽</strong>
                 </div>
+                <!-- Добавлены строки для отображения дней -->
+                <div class="loan-result-item">
+                    <span>Точное число дней</span>
+                    <strong id="res-exact-days">181</strong>
+                </div>
+                <div class="loan-result-item">
+                    <span>Приближ. число дней</span>
+                    <strong id="res-approx-days">180</strong>
+                </div>
                 <div class="loan-result-item">
                     <span>Срок в годах (n)</span>
                     <strong id="res-n">0.5000</strong>
@@ -86,16 +100,22 @@
             const rate = parseFloat(document.getElementById('calc-i').value) || 0;
             const i = rate / 100;
             
-            const daysInput = document.getElementById('calc-days');
-            let days = parseInt(daysInput.value);
+            const startStr = document.getElementById('calc-date-start').value;
+            const endStr = document.getElementById('calc-date-end').value;
             
-            // Проверка срока
-            if (isNaN(days) || days < 30 || days > 3650) {
-                document.getElementById('res-s').textContent = "Укажите другой срок";
+            // Базовая валидация дат
+            if (!startStr || !endStr) return;
+            const startDate = new Date(startStr);
+            const endDate = new Date(endStr);
+            
+            if (isNaN(startDate.getTime()) || isNaN(endDate.getTime()) || endDate < startDate) {
+                document.getElementById('res-s').textContent = "Проверьте даты";
                 document.getElementById('res-s').style.color = "#f7768e";
                 document.getElementById('res-s').style.fontSize = "1.1em";
                 document.getElementById('res-p').textContent = "—";
                 document.getElementById('res-i').textContent = "—";
+                document.getElementById('res-exact-days').textContent = "—";
+                document.getElementById('res-approx-days').textContent = "—";
                 document.getElementById('res-n').textContent = "—";
                 document.getElementById('res-progress').style.width = "0%";
                 return;
@@ -103,15 +123,40 @@
                 document.getElementById('res-s').style.color = "#7dcfff";
                 document.getElementById('res-s').style.fontSize = "1.6em";
             }
+
+            // 1. Точное число дней
+            const exactDays = Math.round((endDate - startDate) / (1000 * 60 * 60 * 24));
+            
+            // 2. Приближенное число дней (каждый месяц по 30 дней)
+            const approxDays = (endDate.getFullYear() - startDate.getFullYear()) * 360 
+                             + (endDate.getMonth() - startDate.getMonth()) * 30 
+                             + (endDate.getDate() - startDate.getDate());
+
+            // Валидация срока (от 30 до 3650 дней)
+            if (exactDays < 30 || exactDays > 3650) {
+                document.getElementById('res-s').textContent = "Срок от 30 до 3650 дней";
+                document.getElementById('res-s').style.color = "#f7768e";
+                document.getElementById('res-s').style.fontSize = "1.1em";
+                document.getElementById('res-p').textContent = "—";
+                document.getElementById('res-i').textContent = "—";
+                document.getElementById('res-exact-days').textContent = exactDays;
+                document.getElementById('res-approx-days').textContent = approxDays;
+                document.getElementById('res-n').textContent = "—";
+                document.getElementById('res-progress').style.width = "0%";
+                return;
+            }
             
             const practice = document.getElementById('calc-practice').value;
             const type = document.getElementById('calc-type').value;
             
             let n = 0;
+            // Вот тут теперь правильная математика для всех трех практик!
             if (practice === 'english') {
-                n = days / 365;
-            } else {
-                n = days / 360;
+                n = exactDays / 365;      // Английская: точные дни / 365
+            } else if (practice === 'french') {
+                n = exactDays / 360;      // Французская: точные дни / 360
+            } else if (practice === 'german') {
+                n = approxDays / 360;     // Германская: приближенные дни / 360
             }
             
             let S = 0;
@@ -127,6 +172,8 @@
             document.getElementById('res-s').textContent = formatMoney(S);
             document.getElementById('res-p').textContent = formatMoney(P);
             document.getElementById('res-i').textContent = formatMoney(I);
+            document.getElementById('res-exact-days').textContent = exactDays;
+            document.getElementById('res-approx-days').textContent = approxDays;
             document.getElementById('res-n').textContent = n.toFixed(4);
             
             const progressPercent = S > 0 ? (P / S) * 100 : 0;
