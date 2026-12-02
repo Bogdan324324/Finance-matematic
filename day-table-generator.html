@@ -5,8 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Генератор таблицы дней года</title>
     <link rel="stylesheet" href="./css/table-generator.css">
+    <style>
+        /* Стили для кнопки возврата */
+        .back-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 8px 16px;
+            background: var(--tn-cyan, #7dcfff);
+            color: var(--tn-bg, #1a1b26);
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .back-btn:hover {
+            background: var(--tn-pink, #ff7eb6);
+            transform: translateY(-2px);
+        }
+    </style>
 </head>
 <body>
+    <!-- Кнопка возврата к презентации -->
+    <a href="index.html" class="back-btn">← Вернуться к презентации</a>
+
     <h1>📅 ТАБЛИЦА ПОРЯДКОВЫХ НОМЕРОВ ДНЕЙ В ГОДУ</h1>
     
     <div class="controls">
