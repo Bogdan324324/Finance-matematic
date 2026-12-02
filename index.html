@@ -11,8 +11,43 @@
     <link rel="stylesheet" href="./plugin/menu/menu.css">
     <link rel="stylesheet" href="./css/theme.css">
     <link rel="stylesheet" href="./css/calculator.css"> 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+    
+    <!-- ИЗМЕНЕНО: Локальные стили KaTeX вместо CDN -->
+    <link rel="stylesheet" href="./plugin/katex/katex.min.css">
+    
+    <!-- ИЗМЕНЕНО: Локальный marked вместо CDN -->
+    <script src="./plugin/marked/marked.min.js"></script>
+    
+    <!-- ДОБАВЛЕНО: Бандл слайдов и перехватчик fetch для работы с file:// -->
+    <script src="./slides-bundle.js"></script>
+    <script>
+    (function () {
+        var originalFetch = window.fetch;
+        window.fetch = function (input, init) {
+            var url = typeof input === 'string' ? input : (input && input.url) || '';
+            var match = url.match(/slides\/([^/?#]+\.md)(?:[?#]|$)/);
+            var bundleKey = match && match[1];
+
+            function fallback() {
+                if (bundleKey && window.SLIDES_BUNDLE && window.SLIDES_BUNDLE[bundleKey]) {
+                    return Promise.resolve(new Response(window.SLIDES_BUNDLE[bundleKey], {
+                        status: 200,
+                        headers: { 'Content-Type': 'text/markdown; charset=utf-8' }
+                    }));
+                }
+                return Promise.reject(new Error('Not found: ' + url));
+            }
+
+            if (!originalFetch) return fallback();
+            try {
+                var result = originalFetch.apply(this, arguments);
+                return result.catch(fallback);
+            } catch (e) {
+                return fallback();
+            }
+        };
+    })();
+    </script>
 </head>
 <body>
     <canvas id="matrix-canvas"></canvas>
@@ -29,7 +64,6 @@
             </section>
 
             <!-- ============ РАЗДЕЛ: ТЕОРИЯ ============ -->
-            <!-- Убран текст "Основы финансовых вычислений" -->
             <section data-menu-title="Раздел: Теория" data-transition="zoom">
                 <h1 class="neon-text">ТЕОРИЯ</h1>
             </section>
@@ -39,7 +73,6 @@
             <section data-markdown="./slides/simple-discount.md" data-menu-title="Простые: дисконтирование" data-transition="concave"></section>
             <section data-markdown="./slides/compound-accrual.md" data-menu-title="Сложные: наращение" data-transition="zoom"></section>
             
-            <!-- Плавный переход к практикам (fade) -->
             <section data-markdown="./slides/compound-discount.md" data-menu-title="Сложные: дисконтирование" data-transition="fade"></section>
             <section data-markdown="./slides/three-practices.md" data-menu-title="Три практики начисления" data-transition="fade"></section>
 
@@ -187,7 +220,6 @@
             <!-- ============ КАЛЬКУЛЯТОР (С ВАЛИДАЦИЕЙ) ============ -->
             <section data-menu-title="Калькулятор кредита" data-transition="fade">
                 <div class="loan-calc-container">
-                    <!-- Левая колонка: Ввод данных -->
                     <div class="loan-inputs">
                         <div class="loan-input-group">
                             <label>Сумма кредита P (руб.)</label>
@@ -208,7 +240,6 @@
                         </div>
 
                         <div class="loan-selects-row">
-                            <!-- Практике даем чуть больше места (flex: 1.5) -->
                             <div class="loan-select-col" style="flex: 1.5;">
                                 <label>Практика</label>
                                 <select id="calc-practice" class="loan-select" onchange="calculateCredit()">
@@ -217,7 +248,6 @@
                                     <option value="english">Английская</option>
                                 </select>
                             </div>
-                            <!-- Типу даем меньше (flex: 1) -->
                             <div class="loan-select-col" style="flex: 1;">
                                 <label>Тип</label>
                                 <select id="calc-type" class="loan-select" onchange="calculateCredit()">
@@ -228,7 +258,6 @@
                         </div>
                     </div>
 
-                    <!-- Правая колонка: Результаты -->
                     <div class="loan-results">
                         <h3>Результаты расчета</h3>
                         
@@ -288,8 +317,9 @@
     <script src="./plugin/reveal/plugin/highlight.js"></script>
     <script src="./plugin/menu/menu.js"></script>
 
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <!-- ИЗМЕНЕНО: Локальные скрипты KaTeX вместо CDN -->
+    <script defer src="./plugin/katex/katex.min.js"></script>
+    <script defer src="./plugin/katex/contrib/auto-render.min.js"></script>
 
     <script>
         /* ========== MATRIX RAIN ========== */
