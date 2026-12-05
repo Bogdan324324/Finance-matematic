@@ -505,86 +505,95 @@
         }
 
         /* ========== КАЛЬКУЛЯТОР ========== */
-        function calculateCredit() {
-            const P = parseFloat(document.getElementById('calc-p').value) || 0;
-            const rate = parseFloat(document.getElementById('calc-i').value) || 0;
-            const i = rate / 100;
-            
-            const startStr = document.getElementById('calc-date-start').value;
-            const endStr = document.getElementById('calc-date-end').value;
-            
-            if (!startStr || !endStr) return;
-            const startDate = new Date(startStr);
-            const endDate = new Date(endStr);
-            
-            if (isNaN(startDate.getTime()) || isNaN(endDate.getTime()) || endDate < startDate) {
-                document.getElementById('res-s').textContent = "Проверьте даты";
-                document.getElementById('res-s').style.color = "var(--tn-red)";
-                document.getElementById('res-s').style.fontSize = "1.1em";
-                document.getElementById('res-p').textContent = "—";
-                document.getElementById('res-i').textContent = "—";
-                document.getElementById('res-exact-days').textContent = "—";
-                document.getElementById('res-approx-days').textContent = "—";
-                document.getElementById('res-n').textContent = "—";
-                document.getElementById('res-progress').style.width = "0%";
-                return;
-            } else {
-                document.getElementById('res-s').style.color = "var(--tn-cyan)";
-                document.getElementById('res-s').style.fontSize = "1.6em";
-            }
+    function calculateCredit() {
+    const P = parseFloat(document.getElementById('calc-p').value) || 0;
+    const rate = parseFloat(document.getElementById('calc-i').value) || 0;
+    const i = rate / 100;
+    
+    const startStr = document.getElementById('calc-date-start').value;
+    const endStr = document.getElementById('calc-date-end').value;
+    
+    if (!startStr || !endStr) return;
 
-            const exactDays = Math.round((endDate - startDate) / (1000 * 60 * 60 * 24));
-            const approxDays = (endDate.getFullYear() - startDate.getFullYear()) * 360 
-                             + (endDate.getMonth() - startDate.getMonth()) * 30 
-                             + (endDate.getDate() - startDate.getDate());
+    const startDate = new Date(startStr);
+    const endDate = new Date(endStr);
 
-            if (exactDays < 30 || exactDays > 3650) {
-                document.getElementById('res-s').textContent = "Срок от 30 до 3650 дней";
-                document.getElementById('res-s').style.color = "var(--tn-red)";
-                document.getElementById('res-s').style.fontSize = "1.1em";
-                document.getElementById('res-p').textContent = "—";
-                document.getElementById('res-i').textContent = "—";
-                document.getElementById('res-exact-days').textContent = exactDays;
-                document.getElementById('res-approx-days').textContent = approxDays;
-                document.getElementById('res-n').textContent = "—";
-                document.getElementById('res-progress').style.width = "0%";
-                return;
-            }
-            
-            const practice = document.getElementById('calc-practice').value;
-            const type = document.getElementById('calc-type').value;
-            
-            let n = 0;
-            if (practice === 'english') {
-                n = exactDays / 365;
-            } else if (practice === 'french') {
-                n = exactDays / 360;
-            } else if (practice === 'german') {
-                n = approxDays / 360;
-            }
-            
-            let S = 0;
-            if (type === 'simple') {
-                S = P * (1 + n * i);
-            } else {
-                S = P * Math.pow((1 + i), n);
-            }
-            
-            const I = S - P;
-            const formatMoney = (val) => val.toFixed(2).replace('.', ',') + ' ₽';
-            
-            document.getElementById('res-s').textContent = formatMoney(S);
-            document.getElementById('res-p').textContent = formatMoney(P);
-            document.getElementById('res-i').textContent = formatMoney(I);
-            document.getElementById('res-exact-days').textContent = exactDays;
-            document.getElementById('res-approx-days').textContent = approxDays;
-            document.getElementById('res-n').textContent = n.toFixed(4);
-            
-            const progressPercent = S > 0 ? (P / S) * 100 : 0;
-            document.getElementById('res-progress').style.width = progressPercent + '%';
-        }
+    const setError = (msg, exact = "—", approx = "—") => {
+        const resS = document.getElementById('res-s');
+        resS.textContent = msg;
+        resS.style.color = "var(--tn-red)";
+        resS.style.fontSize = "1.1em";
+        document.getElementById('res-p').textContent = "—";
+        document.getElementById('res-i').textContent = "—";
+        document.getElementById('res-exact-days').textContent = exact;
+        document.getElementById('res-approx-days').textContent = approx;
+        document.getElementById('res-n').textContent = "—";
+        document.getElementById('res-progress').style.width = "0%";
+    };
+    
+    if (isNaN(startDate.getTime()) || isNaN(endDate.getTime()) || endDate < startDate) {
+        setError("Проверьте даты");
+        return;
+    }
 
-        document.addEventListener('DOMContentLoaded', calculateCredit);
+    if (P < 0 || rate < 0) {
+        setError("Сумма и ставка ≥ 0");
+        return;
+    }
+
+    const exactDays = Math.round((endDate - startDate) / (1000 * 60 * 60 * 24));
+    
+    // Расчёт приближённых дней (30E/360) с использованием UTC
+    const d1 = Math.min(startDate.getUTCDate(), 30);
+    const d2 = Math.min(endDate.getUTCDate(), 30);
+    const approxDays = (endDate.getUTCFullYear() - startDate.getUTCFullYear()) * 360 
+                     + (endDate.getUTCMonth() - startDate.getUTCMonth()) * 30 
+                     + (d2 - d1);
+
+    if (exactDays < 30 || exactDays > 3650) {
+        setError("Срок от 30 до 3650 дней", exactDays, approxDays);
+        return;
+    }
+
+    const resS = document.getElementById('res-s');
+    resS.style.color = "var(--tn-cyan)";
+    resS.style.fontSize = "1.6em";
+    
+    const practice = document.getElementById('calc-practice').value;
+    const type = document.getElementById('calc-type').value;
+    
+    let n = 0;
+    if (practice === 'english') {
+        n = exactDays / 365;
+    } else if (practice === 'french') {
+        n = exactDays / 360;
+    } else if (practice === 'german') {
+        n = approxDays / 360;
+    }
+    
+    let S = 0;
+    if (type === 'simple') {
+        S = P * (1 + n * i);
+    } else {
+        S = P * Math.pow((1 + i), n);
+    }
+    
+    const I = S - P;
+    const formatMoney = (val) => val.toFixed(2).replace('.', ',') + ' ₽';
+    
+    document.getElementById('res-s').textContent = formatMoney(S);
+    document.getElementById('res-p').textContent = formatMoney(P);
+    document.getElementById('res-i').textContent = formatMoney(I);
+    document.getElementById('res-exact-days').textContent = exactDays;
+    document.getElementById('res-approx-days').textContent = approxDays;
+    document.getElementById('res-n').textContent = n.toFixed(4);
+    
+    const progressPercent = S > 0 ? (P / S) * 100 : 0;
+    document.getElementById('res-progress').style.width = progressPercent + '%';
+}
+
+document.addEventListener('DOMContentLoaded', calculateCredit);
+
     </script>
 </body>
 </html>
