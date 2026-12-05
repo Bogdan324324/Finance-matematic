@@ -143,7 +143,7 @@ html, body {
     white-space: nowrap !important;
 }
 
-/* Специально для финального слайда: шрифт 2.5em, чтобы влезло в одну строку */
+/* Специально для финального слайда */
 #final-slide h1.neon-text {
     font-size: 2.5em !important; 
     white-space: nowrap !important;
@@ -240,6 +240,47 @@ html, body {
     font-size: 1.2em !important; 
     margin: 15px 0 5px 0 !important; 
     color: var(--tn-cyan) !important; 
+}
+
+/* ============================================
+   КНОПКА МЕНЮ (ГАМБУРГЕР)
+   ============================================ */
+.slide-menu-button {
+    display: block !important;
+    position: fixed !important;
+    bottom: 20px !important;
+    left: 20px !important;
+    width: 45px !important;
+    height: 45px !important;
+    background: var(--tn-panel) !important;
+    border: 1px solid var(--tn-cyan) !important;
+    border-radius: 8px !important;
+    z-index: 9999 !important;
+    box-shadow: 0 0 15px rgba(125, 207, 255, 0.3) !important;
+    transition: all 0.3s ease !important;
+}
+.slide-menu-button:hover {
+    background: var(--tn-cyan) !important;
+    box-shadow: 0 0 25px rgba(125, 207, 255, 0.6) !important;
+}
+.slide-menu-button a {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    text-decoration: none !important;
+}
+/* Рисуем сами три полоски, чтобы не зависеть от картинок */
+.slide-menu-button a::before {
+    content: "☰" !important;
+    color: var(--tn-cyan) !important;
+    font-size: 26px !important;
+    font-weight: bold !important;
+    line-height: 1 !important;
+}
+.slide-menu-button:hover a::before {
+    color: var(--tn-bg) !important;
 }
 
 /* ============================================

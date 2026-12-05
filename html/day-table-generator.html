@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Генератор таблицы дней года</title>
-    <!-- Изменен путь к стилям на ../css/ -->
     <link rel="stylesheet" href="../css/table-generator.css">
     <style>
         .back-btn {
@@ -30,19 +29,13 @@
     </style>
 </head>
 <body>
-    <!-- Изменен путь к главной странице на ../index.html -->
     <a href="../index.html" class="back-btn">← Вернуться к презентации</a>
 
     <h1>📅 ТАБЛИЦА ПОРЯДКОВЫХ НОМЕРОВ ДНЕЙ В ГОДУ</h1>
     
-    <div class="controls">
-        <button onclick="generateTable()">Сгенерировать таблицу</button>
-    </div>
-    
+    <!-- Убрали блок controls с кнопкой -->
     <div class="table-container" id="tableContainer">
-        <p style="text-align: center; color: #888; padding: 20px; font-size: 0.9em;">
-            Нажмите кнопку для генерации таблицы (невисокосный год)
-        </p>
+        <!-- Таблица сгенерируется автоматически -->
     </div>
     
     <div class="info">
@@ -93,6 +86,9 @@
             
             document.getElementById('tableContainer').innerHTML = table;
         }
+
+        // Автоматический запуск при загрузке страницы
+        document.addEventListener('DOMContentLoaded', generateTable);
     </script>
 </body>
 </html>

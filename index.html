@@ -193,14 +193,11 @@
 
             <section data-markdown="./slides/day-table.md" data-menu-title="Таблица дней года" data-transition="slide"></section>
 
-            <!-- ============ ВСТРОЕННЫЙ ГЕНЕРАТОР ТАБЛИЦЫ ============ -->
+            <!-- ============ ГЕНЕРАТОР ТАБЛИЦЫ (АВТОМАТИЧЕСКИЙ) ============ -->
             <section data-menu-title="Генератор таблицы (демо)" style="padding:0; height:100%; display:flex; flex-direction:column;" data-transition="fade">
-                <h2 style="text-align: center; color: var(--tn-cyan); font-size: 1em; margin-top: 5px; margin-bottom: 5px;">📅 ТАБЛИЦА ПОРЯДКОВЫХ НОМЕРОВ ДНЕЙ В ГОДУ</h2>
-                <div style="text-align: center; margin-bottom: 10px;">
-                    <button onclick="generateTableInline()" style="padding: 6px 16px; background: var(--tn-cyan); color: var(--tn-bg); border: none; border-radius: 6px; font-weight: bold; font-size: 12px; cursor: pointer; transition: 0.3s;" onmouseover="this.style.background='var(--tn-pink)'" onmouseout="this.style.background='var(--tn-cyan)'">Сгенерировать таблицу</button>
-                </div>
-                <div id="tableContainerInline" style="flex: 1; overflow: hidden; background: var(--tn-panel); border-radius: 8px; margin: 0 10px 10px 10px; border: 1px solid var(--tn-glass-border); display: flex; justify-content: center; align-items: center;">
-                    <p style="text-align: center; color: #888; padding: 20px; font-size: 0.9em;">Нажмите кнопку для генерации (невисокосный год)</p>
+                <h2 style="text-align: center; color: var(--tn-cyan); font-size: 1.2em; margin-top: 10px; margin-bottom: 5px;">📅 ТАБЛИЦА ПОРЯДКОВЫХ НОМЕРОВ ДНЕЙ В ГОДУ</h2>
+                <div id="tableContainerInline" style="flex: 1; overflow: hidden; background: var(--tn-panel); border-radius: 8px; margin: 10px 15px 15px 15px; border: 1px solid var(--tn-glass-border); display: flex; justify-content: center; align-items: center;">
+                    <!-- Таблица сгенерируется автоматически -->
                 </div>
             </section>
 
@@ -291,6 +288,7 @@
             <section data-markdown="./slides/source-table.md" data-menu-title="Исходный код: Таблица" data-transition="convex" class="compact-code"></section>
             <section data-markdown="./slides/source-calculator.md" data-menu-title="Исходный код: Калькулятор" data-transition="convex" class="compact-code"></section>
 
+            <!-- Шутки -->
             <section data-markdown="./slides/funny1.md" data-menu-title="Шутка 1" data-transition="fade"></section>
             <section data-markdown="./slides/funny2.md" data-menu-title="Шутка 2" data-transition="zoom"></section>
             <section data-markdown="./slides/funny3.md" data-menu-title="Шутка 3" data-transition="concave"></section>
@@ -447,7 +445,9 @@
                 menu: {
                     useTextContentForMissingTitles: true,
                     markers: true,
-                    loadIcons: false
+                    loadIcons: false,
+                    openButton: true,      /* Включает кнопку меню */
+                    openSlideNumber: false /* Отключает кнопку на номере слайда */
                 }
             });
 
@@ -505,7 +505,7 @@
         }
 
         /* ========== КАЛЬКУЛЯТОР ========== */
-    function calculateCredit() {
+function calculateCredit() {
     const P = parseFloat(document.getElementById('calc-p').value) || 0;
     const rate = parseFloat(document.getElementById('calc-i').value) || 0;
     const i = rate / 100;
@@ -543,7 +543,7 @@
 
     const exactDays = Math.round((endDate - startDate) / (1000 * 60 * 60 * 24));
     
-    // Расчёт приближённых дней (30E/360) с использованием UTC
+    // Расчёт приближённых дней (30E/360) с учётом UTC
     const d1 = Math.min(startDate.getUTCDate(), 30);
     const d2 = Math.min(endDate.getUTCDate(), 30);
     const approxDays = (endDate.getUTCFullYear() - startDate.getUTCFullYear()) * 360 
@@ -592,7 +592,11 @@
     document.getElementById('res-progress').style.width = progressPercent + '%';
 }
 
-document.addEventListener('DOMContentLoaded', calculateCredit);
+/* ========== ЗАПУСК ПРИ ЗАГРУЗКЕ ========== */
+document.addEventListener('DOMContentLoaded', () => {
+    calculateCredit();
+    generateTableInline(); // Таблица создается сразу при открытии
+});
 
     </script>
 </body>
