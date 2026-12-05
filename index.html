@@ -291,12 +291,11 @@
             <section data-markdown="./slides/source-table.md" data-menu-title="Исходный код: Таблица" data-transition="convex" class="compact-code"></section>
             <section data-markdown="./slides/source-calculator.md" data-menu-title="Исходный код: Калькулятор" data-transition="convex" class="compact-code"></section>
 
-            <!-- Шутки -->
             <section data-markdown="./slides/funny1.md" data-menu-title="Шутка 1" data-transition="fade"></section>
             <section data-markdown="./slides/funny2.md" data-menu-title="Шутка 2" data-transition="zoom"></section>
             <section data-markdown="./slides/funny3.md" data-menu-title="Шутка 3" data-transition="concave"></section>
 
-            <!-- ============ ФИНАЛЬНЫЙ СЛАЙД (СРАЗУ ПОСЛЕ ШУТОК) ============ -->
+            <!-- ============ ФИНАЛЬНЫЙ СЛАЙД ============ -->
             <section id="final-slide" data-menu-title="Спасибо за внимание" data-transition="fade">
                 <h1 class="neon-text">СПАСИБО ЗА ВНИМАНИЕ!</h1>
             </section>
@@ -567,7 +566,6 @@
             }
             
             const I = S - P;
-            // Округление денег до 2 знаков через toFixed(2)
             const formatMoney = (val) => val.toFixed(2).replace('.', ',') + ' ₽';
             
             document.getElementById('res-s').textContent = formatMoney(S);

@@ -4,14 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Программа расчёта кредита</title>
-    <link rel="stylesheet" href="./css/calculator.css">
+    <!-- Изменен путь к стилям на ../css/ -->
+    <link rel="stylesheet" href="../css/calculator.css">
 </head>
 <body class="standalone-page">
     
-    <a href="index.html" class="back-link">← Вернуться к презентации</a>
+    <!-- Изменен путь к главной странице на ../index.html -->
+    <a href="../index.html" class="back-link">← Вернуться к презентации</a>
 
     <div class="loan-calc-container">
-        <!-- Левая колонка: Ввод данных -->
         <div class="loan-inputs">
             <div class="loan-input-group">
                 <label>Сумма кредита P (руб.)</label>
@@ -54,10 +55,8 @@
             </div>
         </div>
 
-        <!-- Правая колонка: Результаты -->
         <div class="loan-results">
             <h3>Результаты расчета</h3>
-            
             <div class="loan-monthly">
                 <span>Наращенная сумма (S)</span>
                 <strong id="res-s">110 000.00 ₽</strong>
@@ -159,7 +158,6 @@
             }
             
             const I = S - P;
-            // Округление денег до 2 знаков через toFixed(2), как требует ТЗ
             const formatMoney = (val) => val.toFixed(2).replace('.', ',') + ' ₽';
             
             document.getElementById('res-s').textContent = formatMoney(S);
