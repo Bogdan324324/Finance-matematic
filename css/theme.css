@@ -123,73 +123,34 @@ html, body {
     object-fit: contain;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
 }
-.divider-img {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 20px;
-}
-.divider-img svg {
-    max-width: 320px;
-    height: auto;
-}
 
 /* ========== СПИСКИ ========== */
 .reveal ul, .reveal ol { margin: 8px 0; padding-left: 30px; }
 .reveal ul li, .reveal ol li { margin-bottom: 6px; line-height: 1.5; }
 
-/* ============================================
-   ТИТУЛЬНЫЙ СЛАЙД
-   ============================================ */
-#title-slide {
-    position: relative;
-    overflow: hidden;
-    padding: 0 !important;
+/* ========== ТИТУЛЬНЫЙ И ФИНАЛЬНЫЙ СЛАЙДЫ ========== */
+#title-slide, #final-slide {
     display: flex !important;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-}
-#wind-canvas {
-    position: absolute; top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none; z-index: 1; display: block;
-}
-#title-content {
-    position: relative; z-index: 2;
-    text-align: center; color: #ffffff;
-    width: 100%;
-}
-#title-content h1 {
-    font-size: 4em; margin: 0;
-    text-shadow: 0 0 30px rgba(125, 207, 255, 0.5);
-    white-space: nowrap !important; 
-    display: inline-block;
-    width: max-content;
+    height: 100%;
 }
 
-.letter { display: inline-block; will-change: transform, opacity; white-space: pre; }
-@keyframes letter-sway {
-    0%   { transform: translateY(0) rotate(0deg); }
-    50%  { transform: translateY(var(--sway-y)) rotate(var(--sway-rot)); }
-    100% { transform: translateY(0) rotate(0deg); }
+/* Специально для титульного слайда: уменьшаем шрифт и запрещаем перенос */
+#title-slide h1.neon-text {
+    font-size: 2.4em !important; 
+    white-space: nowrap !important;
 }
-.sway-wind .letter {
-    animation: letter-sway 0.6s ease-in-out infinite alternate;
-    animation-delay: var(--sway-delay);
-}
-@keyframes letter-blow {
-    0%   { transform: translate(0,0) rotate(0deg) scale(1); opacity: 1; }
-    20%  { transform: translate(-20px,-20px) rotate(var(--blow-rot-start)) scale(1.1); opacity: 1; }
-    100% { transform: translate(100vw, var(--blow-y-end)) rotate(var(--blow-rot-end)) scale(0.3); opacity: 0; }
-}
-.blow-away .letter {
-    animation: letter-blow 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
-    animation-delay: var(--blow-delay);
+
+/* Специально для финального слайда: шрифт 2.5em, чтобы влезло в одну строку */
+#final-slide h1.neon-text {
+    font-size: 2.5em !important; 
+    white-space: nowrap !important;
 }
 
 /* ============================================
-   СЛАЙДЫ-РАЗДЕЛИТЕЛИ
+   СЛАЙДЫ-РАЗДЕЛИТЕЛИ (НЕОН)
    ============================================ */
 @keyframes neon-pulse {
     0%, 100% { text-shadow: 0 0 10px rgba(125,207,255,0.6), 0 0 20px rgba(125,207,255,0.3); }
@@ -202,6 +163,7 @@ html, body {
     text-transform: uppercase;
     font-weight: 900;
     letter-spacing: 2px;
+    text-align: center;
 }
 
 /* ============================================
@@ -281,71 +243,6 @@ html, body {
 }
 
 /* ============================================
-   ФИНАЛЬНЫЙ СЛАЙД
-   ============================================ */
-#final-slide {
-    position: relative;
-    overflow: hidden;
-    display: flex !important;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
-}
-#confetti-canvas {
-    position: absolute; top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none; z-index: 1;
-}
-#final-slide > div {
-    position: relative; z-index: 2;
-    text-align: center; width: 100%;
-}
-.glitch {
-    position: relative;
-    color: #ffffff;
-    font-size: 3em;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 4px;
-    text-align: center;
-}
-.glitch::before, .glitch::after {
-    content: attr(data-text);
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: var(--tn-bg);
-    text-align: center;
-}
-.glitch::before {
-    left: 3px;
-    text-shadow: -3px 0 var(--tn-red);
-    animation: glitch-anim-1 2s infinite linear alternate-reverse;
-}
-.glitch::after {
-    left: -3px;
-    text-shadow: 3px 0 var(--tn-cyan);
-    animation: glitch-anim-2 3s infinite linear alternate-reverse;
-}
-@keyframes glitch-anim-1 {
-    0%   { clip-path: inset(20% 0 80% 0); }
-    20%  { clip-path: inset(60% 0 10% 0); }
-    40%  { clip-path: inset(40% 0 50% 0); }
-    60%  { clip-path: inset(80% 0 5% 0); }
-    80%  { clip-path: inset(10% 0 70% 0); }
-    100% { clip-path: inset(30% 0 50% 0); }
-}
-@keyframes glitch-anim-2 {
-    0%   { clip-path: inset(10% 0 60% 0); }
-    20%  { clip-path: inset(30% 0 20% 0); }
-    40%  { clip-path: inset(70% 0 10% 0); }
-    60%  { clip-path: inset(20% 0 50% 0); }
-    80%  { clip-path: inset(50% 0 30% 0); }
-    100% { clip-path: inset(5% 0 80% 0); }
-}
-
-/* ============================================
    АДАПТИВ
    ============================================ */
 @media screen and (max-width: 1024px) {
@@ -356,5 +253,7 @@ html, body {
     .reveal p, .reveal li { font-size: 0.8em; }
     .reveal table { font-size: 0.45em; }
     .neon-text { font-size: 3em !important; }
-    .glitch { font-size: 2.4em; }
+    
+    #title-slide h1.neon-text { font-size: 2.2em !important; }
+    #final-slide h1.neon-text { font-size: 2.0em !important; }
 }

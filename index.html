@@ -29,10 +29,7 @@
 
             <!-- ============ ТИТУЛЬНЫЙ ============ -->
             <section id="title-slide" data-menu-title="Титульный слайд" data-transition="fade">
-                <canvas id="wind-canvas"></canvas>
-                <div id="title-content">
-                    <h1>Финансовая математика</h1>
-                </div>
+                <h1 class="neon-text">Финансовая математика</h1>
             </section>
 
             <!-- ============ РАЗДЕЛ: ТЕОРИЯ ============ -->
@@ -40,14 +37,12 @@
                 <h1 class="neon-text">ТЕОРИЯ</h1>
             </section>
 
-            <!-- Единый стиль переходов (convex - прокручивание вокруг) -->
             <section data-markdown="./slides/definitions.md" data-menu-title="Определения" data-transition="convex"></section>
             <section data-markdown="./slides/simple-accrual.md" data-menu-title="Простые: наращение" data-transition="convex"></section>
             <section data-markdown="./slides/simple-discount.md" data-menu-title="Простые: дисконтирование" data-transition="convex"></section>
             <section data-markdown="./slides/compound-accrual.md" data-menu-title="Сложные: наращение" data-transition="convex"></section>
             <section data-markdown="./slides/compound-discount.md" data-menu-title="Сложные: дисконтирование" data-transition="convex"></section>
             
-            <!-- Практики (тоже convex для эффекта прокрутки) -->
             <section data-markdown="./slides/practice-german.md" data-menu-title="Практика: Германская" data-transition="convex"></section>
             <section data-markdown="./slides/practice-french.md" data-menu-title="Практика: Французская" data-transition="convex"></section>
             <section data-markdown="./slides/practice-english.md" data-menu-title="Практика: Английская" data-transition="convex"></section>
@@ -58,7 +53,18 @@
                 <p class="fragment fade-up" style="color: var(--tn-muted); font-size: 1.2em;">Практические расчёты и задачи</p>
             </section>
 
-            <!-- Примеры (2–12) - Оставляем как было (auto-animate) -->
+            <!-- Примеры (1–12) -->
+            <section data-menu-title="Германский подход (пример)" data-auto-animate data-transition="fade">
+                <div data-id="ex1-box" class="glass-panel" style="display:block; width:fit-content; margin:0 auto; padding:20px 44px;">
+                    <h3 style="margin:0; color: var(--tn-purple); white-space:nowrap; font-weight:bold;">Германский подход</h3>
+                </div>
+            </section>
+            <section data-menu-title="Германский подход (решение)" data-auto-animate data-transition="none" data-auto-animate-duration="0.9">
+                <div data-id="ex1-box" class="example-glass" style="display:block; width:fit-content; max-width:90%; margin:0 auto; padding:40px 60px;">
+                    <div data-example-content="1" class="example-content"></div>
+                </div>
+            </section>
+
             <section data-menu-title="Простые: наращение (пример)" data-auto-animate data-transition="fade">
                 <div data-id="ex2-box" class="glass-panel" style="display:block; width:fit-content; margin:0 auto; padding:20px 44px;">
                     <h3 style="margin:0; color: var(--tn-purple); white-space:nowrap; font-weight:bold;">Простые проценты: Наращение</h3>
@@ -198,7 +204,7 @@
                 </div>
             </section>
 
-            <!-- ============ КАЛЬКУЛЯТОР (С ВАЛИДАЦИЕЙ И ДАТАМИ) ============ -->
+            <!-- ============ КАЛЬКУЛЯТОР (ВСТРОЕННЫЙ) ============ -->
             <section data-menu-title="Калькулятор кредита" data-transition="fade">
                 <div class="loan-calc-container">
                     <div class="loan-inputs">
@@ -248,17 +254,17 @@
                         
                         <div class="loan-monthly">
                             <span>Наращенная сумма (S)</span>
-                            <strong id="res-s">110 000 ₽</strong>
+                            <strong id="res-s">110 000.00 ₽</strong>
                         </div>
                         
                         <div class="loan-result-list">
                             <div class="loan-result-item">
                                 <span>Первоначальная сумма (P)</span>
-                                <strong id="res-p">100 000 ₽</strong>
+                                <strong id="res-p">100 000.00 ₽</strong>
                             </div>
                             <div class="loan-result-item">
                                 <span>Сумма процентов (I)</span>
-                                <strong id="res-i">10 000 ₽</strong>
+                                <strong id="res-i">10 000.00 ₽</strong>
                             </div>
                             <div class="loan-result-item">
                                 <span>Точное число дней</span>
@@ -285,23 +291,14 @@
             <section data-markdown="./slides/source-table.md" data-menu-title="Исходный код: Таблица" data-transition="convex" class="compact-code"></section>
             <section data-markdown="./slides/source-calculator.md" data-menu-title="Исходный код: Калькулятор" data-transition="convex" class="compact-code"></section>
 
+            <!-- Шутки -->
             <section data-markdown="./slides/funny1.md" data-menu-title="Шутка 1" data-transition="fade"></section>
             <section data-markdown="./slides/funny2.md" data-menu-title="Шутка 2" data-transition="zoom"></section>
             <section data-markdown="./slides/funny3.md" data-menu-title="Шутка 3" data-transition="concave"></section>
 
-            <!-- ============ РАЗДЕЛ: ЗАКЛЮЧЕНИЕ ============ -->
-            <section data-menu-title="Раздел: Заключение" data-transition="zoom">
-                <h1 class="neon-text">ЗАКЛЮЧЕНИЕ</h1>
-                <p class="fragment fade-up" style="color: var(--tn-muted); font-size: 1.2em;">Спасибо за внимание!</p>
-            </section>
-
-            <section id="final-slide" data-menu-title="Финальный слайд" data-transition="fade">
-                <canvas id="confetti-canvas"></canvas>
-                <div>
-                    <h1 class="glitch" data-text="ФИНАЛ">ФИНАЛ</h1>
-                    <p class="fragment fade-up" style="margin-top:40px; color: var(--tn-cyan); font-size:1.5em;">Презентация завершена</p>
-                    <p class="fragment fade-up" style="color: var(--tn-muted);">Спасибо за просмотр!</p>
-                </div>
+            <!-- ============ ФИНАЛЬНЫЙ СЛАЙД (СРАЗУ ПОСЛЕ ШУТОК) ============ -->
+            <section id="final-slide" data-menu-title="Спасибо за внимание" data-transition="fade">
+                <h1 class="neon-text">СПАСИБО ЗА ВНИМАНИЕ!</h1>
             </section>
 
         </div>
@@ -338,7 +335,6 @@
             });
         }
         
-        // Вызываем ДО инициализации Reveal!
         inlineMarkdownSlides();
 
         /* ========== ГЕНЕРАТОР ТАБЛИЦЫ (ВСТРОЕННЫЙ) ========== */
@@ -428,88 +424,6 @@
             }));
         }
 
-        /* ========== ТИТУЛЬНЫЙ СЛАЙД ========== */
-        function splitTextIntoSpans(container) {
-            const walk = (node) => {
-                if (node.nodeType === Node.TEXT_NODE) {
-                    const text = node.nodeValue;
-                    const fragment = document.createDocumentFragment();
-                    for (let i = 0; i < text.length; i++) {
-                        const char = text[i];
-                        const displayChar = char === ' ' ? '\u00A0' : char;
-                        
-                        const span = document.createElement('span');
-                        span.className = 'letter';
-                        span.textContent = displayChar;
-                        span.style.setProperty('--sway-y', (Math.random() * 15 + 5) + 'px');
-                        span.style.setProperty('--sway-rot', (Math.random() * 15 - 7.5) + 'deg');
-                        span.style.setProperty('--sway-delay', (Math.random() * 0.5) + 's');
-                        span.style.setProperty('--blow-delay', (Math.random() * 0.6) + 's');
-                        span.style.setProperty('--blow-rot-start', (Math.random() * 90 - 45) + 'deg');
-                        span.style.setProperty('--blow-rot-end', (Math.random() * 720) + 'deg');
-                        span.style.setProperty('--blow-y-end', (Math.random() * 40 - 20) + 'vh');
-                        fragment.appendChild(span);
-                    }
-                    node.parentNode.replaceChild(fragment, node);
-                } else if (node.nodeType === Node.ELEMENT_NODE) {
-                    Array.from(node.childNodes).forEach(walk);
-                }
-            };
-            walk(container);
-        }
-
-        function fitTitleText() {
-            const slide = document.getElementById('title-slide');
-            const content = document.getElementById('title-content');
-            if (!slide || !content) return;
-            const h1 = content.querySelector('h1');
-            if (!h1) return;
-            
-            h1.style.fontSize = '4em';
-            const availableWidth = slide.clientWidth * 0.9;
-            const currentWidth = h1.offsetWidth;
-            
-            if (currentWidth > availableWidth) {
-                const currentSize = parseFloat(window.getComputedStyle(h1).fontSize);
-                const newSize = Math.floor(currentSize * (availableWidth / currentWidth));
-                h1.style.fontSize = newSize + 'px';
-            }
-        }
-
-        let originalTitleHTML = "";
-        let isTitleReady = false;
-        let isRevealReady = false;
-        let hasStartedInitialAnim = false;
-        let animationTimeouts = [];
-
-        function loadTitle() {
-            const key = 'title.md';
-            const content = document.getElementById('title-content');
-            if (!content) return;
-            
-            let md = null;
-            if (window.SLIDES_BUNDLE && window.SLIDES_BUNDLE[key]) {
-                md = window.SLIDES_BUNDLE[key];
-            }
-            
-            if (md) {
-                const html = marked.parse(md);
-                originalTitleHTML = html;
-                content.innerHTML = html;
-                splitTextIntoSpans(content);
-                fitTitleText();
-                isTitleReady = true;
-                tryStartInitialAnimation();
-            } else {
-                if (!content.querySelector('h1')) content.innerHTML = '<h1>Финансовая математика</h1>';
-                splitTextIntoSpans(content);
-                fitTitleText();
-                isTitleReady = true;
-                tryStartInitialAnimation();
-            }
-        }
-        loadTitle();
-
         /* ========== ИНИЦИАЛИЗАЦИЯ REVEAL ========== */
         preloadExamples().then(() => {
             Reveal.initialize({
@@ -550,18 +464,11 @@
             Reveal.on('slidechanged', event => {
                 renderFormulas(event.currentSlide);
                 startCountUpAnimation(event.currentSlide);
-                if (event.currentSlide.id === 'title-slide') fitTitleText();
             });
 
-            Reveal.on('resize', () => fitTitleText());
-
             Reveal.on('ready', () => {
-                isRevealReady = true;
                 renderFormulas(Reveal.getCurrentSlide());
                 startCountUpAnimation(Reveal.getCurrentSlide());
-                tryStartInitialAnimation();
-                initConfetti();
-                fitTitleText();
             });
         });
 
@@ -592,196 +499,6 @@
                 requestAnimationFrame(updateNum);
             });
         }
-
-        /* ========== ВЕТЕР И ЛИСТЬЯ ========== */
-        (function initWind() {
-            const canvas = document.getElementById('wind-canvas');
-            const slide = document.getElementById('title-slide');
-            if (!canvas || !slide) return;
-            const ctx = canvas.getContext('2d');
-            let width, height, leaves = [], windLines = [], isWindActive = false;
-            function resize() {
-                const rect = slide.getBoundingClientRect();
-                width = canvas.width = rect.width;
-                height = canvas.height = rect.height;
-            }
-            window.addEventListener('resize', resize);
-            function startHurricane() {
-                isWindActive = true;
-                leaves = []; windLines = [];
-                for (let i = 0; i < 120; i++) {
-                    leaves.push({
-                        x: Math.random() * width - width, y: Math.random() * height,
-                        size: 12 + Math.random() * 18,
-                        speedX: 8 + Math.random() * 12, speedY: (Math.random() - 0.5) * 3,
-                        rot: Math.random() * Math.PI * 2, rotSpeed: (Math.random() - 0.5) * 0.08,
-                        color1: ['#7dcfff','#ff7eb6','#bb9af7','#c0caf5'][Math.floor(Math.random()*4)],
-                        color2: ['#5eead4','#fb4934','#9d8ce6','#565f89'][Math.floor(Math.random()*4)],
-                        swing: Math.random() * Math.PI * 2
-                    });
-                }
-                for (let i = 0; i < 60; i++) {
-                    windLines.push({
-                        x: Math.random() * width - width, y: Math.random() * height,
-                        length: 40 + Math.random() * 120, speedX: 15 + Math.random() * 20,
-                        opacity: 0.05 + Math.random() * 0.15
-                    });
-                }
-            }
-            function drawLeaf(ctx, x, y, size, rot, color1, color2) {
-                ctx.save();
-                ctx.translate(x, y);
-                ctx.rotate(rot);
-                ctx.fillStyle = color1;
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.quadraticCurveTo(size * 0.6, size * 0.4, 0, size);
-                ctx.fill();
-                ctx.fillStyle = color2;
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.quadraticCurveTo(-size * 0.5, size * 0.4, 0, size);
-                ctx.fill();
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
-                ctx.lineWidth = 1.5;
-                ctx.beginPath();
-                ctx.moveTo(0, 0); ctx.lineTo(0, size); ctx.stroke();
-                ctx.restore();
-            }
-            function draw() {
-                ctx.clearRect(0, 0, width, height);
-                if (isWindActive) {
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.rect(0, 0, width, height);
-                    ctx.clip();
-                    ctx.strokeStyle = '#7dcfff';
-                    windLines.forEach(line => {
-                        ctx.globalAlpha = line.opacity;
-                        ctx.lineWidth = 1.5;
-                        ctx.beginPath();
-                        ctx.moveTo(line.x, line.y);
-                        ctx.lineTo(line.x + line.length, line.y);
-                        ctx.stroke();
-                        line.x += line.speedX;
-                        if (line.x > width) { line.x = -line.length; line.y = Math.random() * height; }
-                    });
-                    leaves.forEach(leaf => {
-                        ctx.globalAlpha = 0.95;
-                        drawLeaf(ctx, leaf.x, leaf.y, leaf.size, leaf.rot, leaf.color1, leaf.color2);
-                        leaf.x += leaf.speedX;
-                        leaf.y += leaf.speedY + Math.sin(leaf.swing) * 1.5;
-                        leaf.rot += leaf.rotSpeed;
-                        leaf.swing += 0.05;
-                        if (leaf.x > width + 50 || leaf.y > height + 50) {
-                            leaf.x = -50;
-                            leaf.y = Math.random() * height - 100;
-                        }
-                    });
-                    ctx.restore();
-                }
-                requestAnimationFrame(draw);
-            }
-            Reveal.on('ready', () => { resize(); draw(); });
-            window.startWindEffect = startHurricane;
-            window.resetWindEffect = function() { isWindActive = false; leaves = []; windLines = []; };
-        })();
-
-        /* ========== КОНФЕТТИ ========== */
-        function initConfetti() {
-            const canvas = document.getElementById('confetti-canvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let width, height, particles = [], isActive = false;
-            function resize() {
-                const slide = document.getElementById('final-slide');
-                if (!slide) return;
-                const rect = slide.getBoundingClientRect();
-                width = canvas.width = rect.width;
-                height = canvas.height = rect.height;
-            }
-            window.addEventListener('resize', resize);
-            function spawnConfetti() {
-                isActive = true; particles = [];
-                for (let i = 0; i < 150; i++) {
-                    particles.push({
-                        x: Math.random() * width, y: Math.random() * -height,
-                        size: 5 + Math.random() * 10,
-                        speedX: (Math.random() - 0.5) * 4, speedY: 2 + Math.random() * 5,
-                        rot: Math.random() * Math.PI * 2, rotSpeed: (Math.random() - 0.5) * 0.2,
-                        color: ['#7dcfff','#ff7eb6','#bb9af7','#9ece6a','#e0af68'][Math.floor(Math.random()*5)]
-                    });
-                }
-            }
-            function draw() {
-                if (!isActive) { requestAnimationFrame(draw); return; }
-                ctx.clearRect(0, 0, width, height);
-                particles.forEach(p => {
-                    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-                    ctx.fillStyle = p.color;
-                    ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
-                    ctx.restore();
-                    p.x += p.speedX; p.y += p.speedY; p.rot += p.rotSpeed; p.speedY += 0.05;
-                    if (p.y > height) { p.y = -20; p.x = Math.random() * width; p.speedY = 2 + Math.random() * 5; }
-                });
-                requestAnimationFrame(draw);
-            }
-            Reveal.on('slidechanged', event => {
-                if (event.currentSlide.id === 'final-slide') { resize(); spawnConfetti(); }
-                else isActive = false;
-            });
-            resize(); draw();
-        }
-
-        /* ========== ТИТУЛЬНАЯ АНИМАЦИЯ ========== */
-        function resetTitleSlide() {
-            animationTimeouts.forEach(clearTimeout);
-            animationTimeouts = [];
-            const content = document.getElementById('title-content');
-            if (content) {
-                content.classList.remove('sway-wind', 'blow-away');
-                if (originalTitleHTML) {
-                    content.innerHTML = originalTitleHTML;
-                    splitTextIntoSpans(content);
-                    fitTitleText();
-                }
-            }
-            if (window.resetWindEffect) window.resetWindEffect();
-        }
-        function tryStartInitialAnimation() {
-            if (isTitleReady && isRevealReady && !hasStartedInitialAnim) {
-                const cur = Reveal.getCurrentSlide();
-                if (cur && cur.id === 'title-slide') {
-                    hasStartedInitialAnim = true;
-                    startTitleSequence();
-                }
-            }
-        }
-        function startTitleSequence() {
-            resetTitleSlide();
-            requestAnimationFrame(() => {
-                animationTimeouts.push(setTimeout(() => {
-                    if (window.startWindEffect) window.startWindEffect();
-                    const content = document.getElementById('title-content');
-                    if (!content) return;
-                    content.classList.add('sway-wind');
-                    animationTimeouts.push(setTimeout(() => {
-                        content.classList.remove('sway-wind');
-                        content.classList.add('blow-away');
-                        animationTimeouts.push(setTimeout(() => {
-                            if (Reveal.getCurrentSlide().id === 'title-slide') Reveal.next();
-                        }, 500));
-                    }, 2500));
-                }, 1000));
-            });
-        }
-        Reveal.on('slidechanged', (event) => {
-            if (event.currentSlide.id === 'title-slide') {
-                if (isTitleReady && isRevealReady) startTitleSequence();
-            } else {
-                resetTitleSlide();
-            }
-        });
 
         /* ========== КАЛЬКУЛЯТОР ========== */
         function calculateCredit() {
@@ -850,7 +567,8 @@
             }
             
             const I = S - P;
-            const formatMoney = (val) => Math.round(val).toLocaleString('ru-RU') + ' ₽';
+            // Округление денег до 2 знаков через toFixed(2)
+            const formatMoney = (val) => val.toFixed(2).replace('.', ',') + ' ₽';
             
             document.getElementById('res-s').textContent = formatMoney(S);
             document.getElementById('res-p').textContent = formatMoney(P);

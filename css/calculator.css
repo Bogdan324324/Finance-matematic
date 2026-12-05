@@ -2,8 +2,6 @@
    CALCULATOR — TOKYO NIGHT THEME
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=PT+Sans:wght@400;700&display=swap');
-
 /* ========== СТИЛИ ДЛЯ ОТДЕЛЬНОЙ СТРАНИЦЫ (credit-calculator.html) ========== */
 body.standalone-page {
     margin: 0;
@@ -12,7 +10,7 @@ body.standalone-page {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #1a1b26; /* Фон темы */
+    background-color: #1a1b26;
     background-image: radial-gradient(circle at center, #24283b 0%, #1a1b26 100%);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #c0caf5;
@@ -39,7 +37,7 @@ body.standalone-page {
 }
 
 /* ============================================
-   СТИЛИ КАЛЬКУЛЯТОРА (Общие для index и standalone)
+   СТИЛИ КАЛЬКУЛЯТОРА
    ============================================ */
 .loan-calc-container {
     display: flex;
@@ -82,7 +80,7 @@ body.standalone-page {
     width: 100%;
     outline: none;
     transition: all 0.3s;
-    font-family: 'Open Sans', sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .loan-big-input:focus, .loan-select:focus {
@@ -136,7 +134,7 @@ body.standalone-page {
     color: #7dcfff;
     font-size: 1.1em;
     font-weight: bold;
-    font-family: 'Open Sans', sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 /* Правая колонка */
@@ -176,7 +174,7 @@ body.standalone-page {
     font-size: 1.6em;
     color: #7dcfff;
     line-height: 1.1;
-    font-family: 'Open Sans', sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     word-break: break-all;
 }
 
@@ -195,7 +193,7 @@ body.standalone-page {
 
 .loan-result-item strong {
     color: #c0caf5;
-    font-family: 'Open Sans', sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-size: 0.95em;
     margin-left: 10px;
     text-align: right;

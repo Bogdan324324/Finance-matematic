@@ -26,7 +26,6 @@
                 </div>
             </div>
 
-            <!-- Заменено поле "Срок" на две даты -->
             <div class="loan-input-group">
                 <label>Дата выдачи</label>
                 <input type="date" id="calc-date-start" value="2023-01-01" class="loan-big-input" oninput="calculateCredit()">
@@ -61,19 +60,18 @@
             
             <div class="loan-monthly">
                 <span>Наращенная сумма (S)</span>
-                <strong id="res-s">110 000 ₽</strong>
+                <strong id="res-s">110 000.00 ₽</strong>
             </div>
             
             <div class="loan-result-list">
                 <div class="loan-result-item">
                     <span>Первоначальная сумма (P)</span>
-                    <strong id="res-p">100 000 ₽</strong>
+                    <strong id="res-p">100 000.00 ₽</strong>
                 </div>
                 <div class="loan-result-item">
                     <span>Сумма процентов (I)</span>
-                    <strong id="res-i">10 000 ₽</strong>
+                    <strong id="res-i">10 000.00 ₽</strong>
                 </div>
-                <!-- Добавлены строки для отображения дней -->
                 <div class="loan-result-item">
                     <span>Точное число дней</span>
                     <strong id="res-exact-days">181</strong>
@@ -103,7 +101,6 @@
             const startStr = document.getElementById('calc-date-start').value;
             const endStr = document.getElementById('calc-date-end').value;
             
-            // Базовая валидация дат
             if (!startStr || !endStr) return;
             const startDate = new Date(startStr);
             const endDate = new Date(endStr);
@@ -124,15 +121,11 @@
                 document.getElementById('res-s').style.fontSize = "1.6em";
             }
 
-            // 1. Точное число дней
             const exactDays = Math.round((endDate - startDate) / (1000 * 60 * 60 * 24));
-            
-            // 2. Приближенное число дней (каждый месяц по 30 дней)
             const approxDays = (endDate.getFullYear() - startDate.getFullYear()) * 360 
                              + (endDate.getMonth() - startDate.getMonth()) * 30 
                              + (endDate.getDate() - startDate.getDate());
 
-            // Валидация срока (от 30 до 3650 дней)
             if (exactDays < 30 || exactDays > 3650) {
                 document.getElementById('res-s').textContent = "Срок от 30 до 3650 дней";
                 document.getElementById('res-s').style.color = "#f7768e";
@@ -150,13 +143,12 @@
             const type = document.getElementById('calc-type').value;
             
             let n = 0;
-            // Вот тут теперь правильная математика для всех трех практик!
             if (practice === 'english') {
-                n = exactDays / 365;      // Английская: точные дни / 365
+                n = exactDays / 365;
             } else if (practice === 'french') {
-                n = exactDays / 360;      // Французская: точные дни / 360
+                n = exactDays / 360;
             } else if (practice === 'german') {
-                n = approxDays / 360;     // Германская: приближенные дни / 360
+                n = approxDays / 360;
             }
             
             let S = 0;
@@ -167,7 +159,8 @@
             }
             
             const I = S - P;
-            const formatMoney = (val) => Math.round(val).toLocaleString('ru-RU') + ' ₽';
+            // Округление денег до 2 знаков через toFixed(2), как требует ТЗ
+            const formatMoney = (val) => val.toFixed(2).replace('.', ',') + ' ₽';
             
             document.getElementById('res-s').textContent = formatMoney(S);
             document.getElementById('res-p').textContent = formatMoney(P);
@@ -180,7 +173,6 @@
             document.getElementById('res-progress').style.width = progressPercent + '%';
         }
 
-        // Инициализация при загрузке
         document.addEventListener('DOMContentLoaded', calculateCredit);
     </script>
 </body>
