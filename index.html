@@ -40,17 +40,17 @@
                 <h1 class="neon-text">ТЕОРИЯ</h1>
             </section>
 
+            <!-- Единый стиль переходов (convex - прокручивание вокруг) -->
             <section data-markdown="./slides/definitions.md" data-menu-title="Определения" data-transition="convex"></section>
             <section data-markdown="./slides/simple-accrual.md" data-menu-title="Простые: наращение" data-transition="convex"></section>
-            <section data-markdown="./slides/simple-discount.md" data-menu-title="Простые: дисконтирование" data-transition="concave"></section>
-            <section data-markdown="./slides/compound-accrual.md" data-menu-title="Сложные: наращение" data-transition="zoom"></section>
+            <section data-markdown="./slides/simple-discount.md" data-menu-title="Простые: дисконтирование" data-transition="convex"></section>
+            <section data-markdown="./slides/compound-accrual.md" data-menu-title="Сложные: наращение" data-transition="convex"></section>
+            <section data-markdown="./slides/compound-discount.md" data-menu-title="Сложные: дисконтирование" data-transition="convex"></section>
             
-            <section data-markdown="./slides/compound-discount.md" data-menu-title="Сложные: дисконтирование" data-transition="fade"></section>
-            
-            <!-- Разделенные практики -->
-            <section data-markdown="./slides/practice-german.md" data-menu-title="Практика: Германская" data-transition="fade"></section>
-            <section data-markdown="./slides/practice-french.md" data-menu-title="Практика: Французская" data-transition="fade"></section>
-            <section data-markdown="./slides/practice-english.md" data-menu-title="Практика: Английская" data-transition="fade"></section>
+            <!-- Практики (тоже convex для эффекта прокрутки) -->
+            <section data-markdown="./slides/practice-german.md" data-menu-title="Практика: Германская" data-transition="convex"></section>
+            <section data-markdown="./slides/practice-french.md" data-menu-title="Практика: Французская" data-transition="convex"></section>
+            <section data-markdown="./slides/practice-english.md" data-menu-title="Практика: Английская" data-transition="convex"></section>
 
             <!-- ============ РАЗДЕЛ: ПРИМЕРЫ ============ -->
             <section data-menu-title="Раздел: Примеры" data-transition="zoom">
@@ -58,7 +58,7 @@
                 <p class="fragment fade-up" style="color: var(--tn-muted); font-size: 1.2em;">Практические расчёты и задачи</p>
             </section>
 
-            <!-- Примеры (2–12) -->
+            <!-- Примеры (2–12) - Оставляем как было (auto-animate) -->
             <section data-menu-title="Простые: наращение (пример)" data-auto-animate data-transition="fade">
                 <div data-id="ex2-box" class="glass-panel" style="display:block; width:fit-content; margin:0 auto; padding:20px 44px;">
                     <h3 style="margin:0; color: var(--tn-purple); white-space:nowrap; font-weight:bold;">Простые проценты: Наращение</h3>
@@ -353,7 +353,6 @@
                 cumulativeDays.push(cumulativeDays[m-1] + months[m-1]);
             }
             
-            // Уменьшаем шрифт и отступы, чтобы таблица влезла на экран
             let table = '<table style="width:100%; height:100%; border-collapse: collapse; table-layout: fixed; text-align: center; font-size: clamp(6px, 1.1vh, 12px); line-height: 1.1;">';
             table += '<thead><tr><th style="padding: 0; border: 1px solid rgba(125,207,255,0.2); background: rgba(125,207,255,0.1); color: var(--tn-cyan); font-weight: bold;">№</th>';
             monthNames.forEach(name => {
