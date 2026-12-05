@@ -46,7 +46,11 @@
             <section data-markdown="./slides/compound-accrual.md" data-menu-title="Сложные: наращение" data-transition="zoom"></section>
             
             <section data-markdown="./slides/compound-discount.md" data-menu-title="Сложные: дисконтирование" data-transition="fade"></section>
-            <section data-markdown="./slides/three-practices.md" data-menu-title="Три практики начисления" data-transition="fade"></section>
+            
+            <!-- Разделенные практики -->
+            <section data-markdown="./slides/practice-german.md" data-menu-title="Практика: Германская" data-transition="fade"></section>
+            <section data-markdown="./slides/practice-french.md" data-menu-title="Практика: Французская" data-transition="fade"></section>
+            <section data-markdown="./slides/practice-english.md" data-menu-title="Практика: Английская" data-transition="fade"></section>
 
             <!-- ============ РАЗДЕЛ: ПРИМЕРЫ ============ -->
             <section data-menu-title="Раздел: Примеры" data-transition="zoom">
@@ -277,7 +281,9 @@
                 </div>
             </section>
 
-            <section data-markdown="./slides/source-code.md" data-menu-title="Исходный код" data-transition="convex" class="compact-code"></section>
+            <!-- Разделенный исходный код -->
+            <section data-markdown="./slides/source-table.md" data-menu-title="Исходный код: Таблица" data-transition="convex" class="compact-code"></section>
+            <section data-markdown="./slides/source-calculator.md" data-menu-title="Исходный код: Калькулятор" data-transition="convex" class="compact-code"></section>
 
             <section data-markdown="./slides/funny1.md" data-menu-title="Шутка 1" data-transition="fade"></section>
             <section data-markdown="./slides/funny2.md" data-menu-title="Шутка 2" data-transition="zoom"></section>
@@ -412,7 +418,6 @@
                     if (window.SLIDES_BUNDLE && window.SLIDES_BUNDLE[key]) {
                         el.innerHTML = marked.parse(window.SLIDES_BUNDLE[key]);
                     } else {
-                        // Fallback для сервера
                         const res = await fetch(`./slides/${key}`);
                         if (!res.ok) throw new Error('HTTP ' + res.status);
                         el.innerHTML = marked.parse(await res.text());
