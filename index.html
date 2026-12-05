@@ -189,11 +189,11 @@
 
             <!-- ============ ВСТРОЕННЫЙ ГЕНЕРАТОР ТАБЛИЦЫ ============ -->
             <section data-menu-title="Генератор таблицы (демо)" style="padding:0; height:100%; display:flex; flex-direction:column;" data-transition="fade">
-                <h2 style="text-align: center; color: var(--tn-cyan); font-size: 1.2em; margin-top: 10px; margin-bottom: 10px;">📅 ТАБЛИЦА ПОРЯДКОВЫХ НОМЕРОВ ДНЕЙ В ГОДУ</h2>
-                <div style="text-align: center; margin-bottom: 15px;">
-                    <button onclick="generateTableInline()" style="padding: 8px 20px; background: var(--tn-cyan); color: var(--tn-bg); border: none; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer; transition: 0.3s;" onmouseover="this.style.background='var(--tn-pink)'" onmouseout="this.style.background='var(--tn-cyan)'">Сгенерировать таблицу</button>
+                <h2 style="text-align: center; color: var(--tn-cyan); font-size: 1em; margin-top: 5px; margin-bottom: 5px;">📅 ТАБЛИЦА ПОРЯДКОВЫХ НОМЕРОВ ДНЕЙ В ГОДУ</h2>
+                <div style="text-align: center; margin-bottom: 10px;">
+                    <button onclick="generateTableInline()" style="padding: 6px 16px; background: var(--tn-cyan); color: var(--tn-bg); border: none; border-radius: 6px; font-weight: bold; font-size: 12px; cursor: pointer; transition: 0.3s;" onmouseover="this.style.background='var(--tn-pink)'" onmouseout="this.style.background='var(--tn-cyan)'">Сгенерировать таблицу</button>
                 </div>
-                <div id="tableContainerInline" style="flex: 1; overflow: hidden; background: var(--tn-panel); border-radius: 8px; margin: 0 20px 20px 20px; border: 1px solid var(--tn-glass-border);">
+                <div id="tableContainerInline" style="flex: 1; overflow: hidden; background: var(--tn-panel); border-radius: 8px; margin: 0 10px 10px 10px; border: 1px solid var(--tn-glass-border); display: flex; justify-content: center; align-items: center;">
                     <p style="text-align: center; color: #888; padding: 20px; font-size: 0.9em;">Нажмите кнопку для генерации (невисокосный год)</p>
                 </div>
             </section>
@@ -353,21 +353,22 @@
                 cumulativeDays.push(cumulativeDays[m-1] + months[m-1]);
             }
             
-            let table = '<table style="width:100%; height:100%; border-collapse: collapse; table-layout: fixed; text-align: center; font-size: clamp(8px, 1.4vh, 14px);">';
-            table += '<thead><tr><th style="padding: 2px; border: 1px solid rgba(125,207,255,0.1); background: rgba(125,207,255,0.1); color: var(--tn-cyan); font-weight: bold;">№</th>';
+            // Уменьшаем шрифт и отступы, чтобы таблица влезла на экран
+            let table = '<table style="width:100%; height:100%; border-collapse: collapse; table-layout: fixed; text-align: center; font-size: clamp(6px, 1.1vh, 12px); line-height: 1.1;">';
+            table += '<thead><tr><th style="padding: 0; border: 1px solid rgba(125,207,255,0.2); background: rgba(125,207,255,0.1); color: var(--tn-cyan); font-weight: bold;">№</th>';
             monthNames.forEach(name => {
-                table += '<th style="padding: 2px; border: 1px solid rgba(125,207,255,0.1); background: rgba(125,207,255,0.1); color: var(--tn-cyan); font-weight: bold;">' + name + '</th>';
+                table += '<th style="padding: 0; border: 1px solid rgba(125,207,255,0.2); background: rgba(125,207,255,0.1); color: var(--tn-cyan); font-weight: bold;">' + name + '</th>';
             });
             table += '</tr></thead><tbody>';
             
             for (let day = 1; day <= 31; day++) {
-                table += '<tr><td style="padding: 1px; border: 1px solid rgba(125,207,255,0.1); font-weight: bold; color: var(--tn-purple); background: rgba(187,154,247,0.05);">' + day + '</td>';
+                table += '<tr><td style="padding: 0; border: 1px solid rgba(125,207,255,0.1); font-weight: bold; color: var(--tn-purple); background: rgba(187,154,247,0.05);">' + day + '</td>';
                 for (let month = 0; month < 12; month++) {
                     if (day <= months[month]) {
                         const dayNumber = cumulativeDays[month] + day;
-                        table += '<td style="padding: 1px; border: 1px solid rgba(125,207,255,0.1);">' + dayNumber + '</td>';
+                        table += '<td style="padding: 0; border: 1px solid rgba(125,207,255,0.1);">' + dayNumber + '</td>';
                     } else {
-                        table += '<td style="padding: 1px; border: 1px solid rgba(125,207,255,0.1);">—</td>';
+                        table += '<td style="padding: 0; border: 1px solid rgba(125,207,255,0.1); color: #555;">—</td>';
                     }
                 }
                 table += '</tr>';
